@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0919: Ember Chronograph — Blacksmith Rhythm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar" aria-label="Chronograph HUD">
+      <div class="brand">
+        <div class="forge-emblem" aria-hidden="true">🔥</div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>EMBER CHRONOGRAPH</h1>
+            <span class="level-badge" id="levelBadge">LVL 1 / 5</span>
+          </div>
+          <span class="subtitle" id="levelSubtitle">Beginner</span>
+        </div>
+      </div>
+
+      <div class="telemetry-group">
+        <div class="stat-pill">
+          <span class="stat-label">BEAT</span>
+          <span class="stat-value" id="hudBeat">WAIT</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">RELAYS</span>
+          <span class="stat-value" id="hudRelays">0 / 2</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">WATER</span>
+          <div class="mini-bar"><div class="mini-fill water-fill" id="waterFill"></div></div>
+          <span class="stat-value" id="hudWater">0%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">TIMER</span>
+          <span class="stat-value" id="hudTimer">00:45</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="hudScore">0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="soundBtn" class="btn-forge" type="button">Sound: ON</button>
+        <button id="pauseBtn" class="btn-forge" type="button">Pause</button>
+        <button id="levelsBtn" class="btn-forge" type="button">Levels</button>
+        <button id="restartBtn" class="btn-forge" type="button">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-container">
+      <div class="canvas-frame">
+        <canvas id="gameCanvas" width="960" height="560" tabindex="0" aria-label="Ember Chronograph Canvas"></canvas>
+      </div>
+
+      <section id="menuOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+        <div class="card">
+          <h2 id="menuTitle">EMBER CHRONOGRAPH</h2>
+          <p class="desc">Synchronize staggered relay nodes with the master chronograph beat inside the blacksmith forge before rising water or charcoal drafts overwhelm the mechanism.</p>
+          <ul class="instructions">
+            <li><strong>Sync Relays:</strong> Click a relay node or press <kbd>1</kbd>–<kbd>6</kbd> (or <kbd>Space</kbd> for next) when the <strong>BEAT</strong> glows gold!</li>
+            <li><strong>Watch Hazards:</strong> Avoid syncing during a charcoal draft and sync lower nodes before water submerges them.</li>
+          </ul>
+          <div class="actions">
+            <button id="playBtn" class="btn-forge btn-primary" type="button">Ignite Forge &amp; Play</button>
+            <button id="menuLevelsBtn" class="btn-forge" type="button">Select Level</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="levelSelectOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="levelsTitle">
+        <div class="card wide-card">
+          <div class="level-select-header">
+            <h2 id="levelsTitle">FORGE STAGES</h2>
+            <button id="closeLevelsBtn" class="btn-forge" type="button">Back</button>
+          </div>
+          <div id="levelCardsGrid" class="level-cards-grid"></div>
+        </div>
+      </section>
+
+      <section id="pauseOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <div class="card">
+          <h2 id="pauseTitle">FORGE PAUSED</h2>
+          <p class="desc">Chronograph halted.</p>
+          <div class="actions">
+            <button id="resumeBtn" class="btn-forge btn-primary" type="button">Resume</button>
+            <button id="pauseRestartBtn" class="btn-forge" type="button">Restart</button>
+            <button id="pauseMenuBtn" class="btn-forge" type="button">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <div id="resultCard" class="card">
+          <h2 id="resultTitle">CHRONOGRAPH SYNCED!</h2>
+          <p id="resultBody">All relay nodes synchronized with the master beat.</p>
+          <div class="actions">
+            <button id="nextLevelBtn" class="btn-forge btn-primary hidden" type="button">Next Level</button>
+            <button id="retryBtn" class="btn-forge" type="button">Restart</button>
+            <button id="resultMenuBtn" class="btn-forge" type="button">Main Menu</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
